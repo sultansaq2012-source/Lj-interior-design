@@ -683,8 +683,16 @@ input, textarea, select { font-family: inherit; color: inherit; }
 
 /* ===== Full gallery (home) + lightbox ===== */
 .full-gallery .section-title { margin-top: 0.4rem; }
-.fg-lede { max-width: 42rem; margin: 1.4rem 0 2.8rem;
+.fg-lede { max-width: 42rem; margin: 1.4rem 0 2rem;
   font-size: 0.98rem; color: rgba(69, 64, 58, 0.75); line-height: 1.7; }
+.fg-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0 0 2rem; }
+.fg-tab { font-family: var(--font-body, inherit); font-size: 0.72rem; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--brown); background: none; border: 1px solid var(--line);
+  padding: 0.55rem 1.1rem; border-radius: 999px; cursor: pointer;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease); }
+.fg-tab:hover { border-color: var(--tan); color: var(--tan); }
+.fg-tab[data-active="true"] { background: var(--brown); color: var(--white); border-color: var(--brown); }
+.fg-item.fg-hidden { display: none; }
 .fg-grid { columns: 4 240px; column-gap: 14px; }
 .fg-item { display: block; width: 100%; margin: 0 0 14px; padding: 0; border: 0;
   background: none; break-inside: avoid; cursor: zoom-in; border-radius: 4px;
