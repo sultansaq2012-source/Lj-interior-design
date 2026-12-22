@@ -395,12 +395,30 @@ class CircularGalleryApp {
 const container = document.getElementById('circularGallery');
 if (container) {
   const items = [
-    { image: 'images/project2.jpg', text: 'Executive Lounge' },
-    { image: 'images/project1.jpg', text: 'The Stone Kitchen' },
-    { image: 'images/project3.jpg', text: 'The Mirror Room' },
-    { image: 'images/project4.jpg', text: 'Gallery Living' },
-    { image: 'images/project5.jpg', text: 'Artisan Vignette' },
-    { image: 'images/project6.jpg', text: 'Moody Salon' },
+    { image: 'images/dressing-room.jpg', text: 'The Dressing Room' },
+    { image: 'images/villa2-club.jpg', text: 'The Club Room' },
+    { image: 'images/villa3-chandelier.jpg', text: 'The Grand Chandelier' },
+    { image: 'images/floating-stair.jpg', text: 'The Floating Stair' },
+    { image: 'images/villa2-bar.jpg', text: 'The Bar' },
+    { image: 'images/villa3-living.jpg', text: 'The Salon' },
+    { image: 'images/majlis.jpg', text: 'The Majlis' },
+    { image: 'images/villa2-portrait-hall.jpg', text: 'The Portrait Hall' },
+    { image: 'images/villa3-shelving.jpg', text: 'The Reading Wall' },
+    { image: 'images/travertine-shower.jpg', text: 'The Stone Bath' },
+    { image: 'images/villa2-lounge.jpg', text: 'The Lounge' },
+    { image: 'images/villa3-games.jpg', text: 'The Games Room' },
+    { image: 'images/gallery-walk.jpg', text: 'The Gallery Walk' },
+    { image: 'images/villa2-media.jpg', text: 'The Media Room' },
+    { image: 'images/villa3-salon.jpg', text: 'The Sitting Room' },
+    { image: 'images/beach-exterior.jpg', text: 'Beachfront Villa' },
+    { image: 'images/embroidery-detail.jpg', text: 'Embroidered Panels' },
+    { image: 'images/beach-dining.jpg', text: 'Beach House Dining' },
+    { image: 'images/villa2-powder.jpg', text: 'The Powder Room' },
+    { image: 'images/beach-courtyard.jpg', text: 'The Courtyard' },
+    { image: 'images/lit-niche.jpg', text: 'The Lit Niche' },
+    { image: 'images/beach-bath.jpg', text: 'Beach House Bath' },
+    { image: 'images/vanity-mirror.jpg', text: 'The Vanity' },
+    { image: 'images/beach-pool.jpg', text: 'The Beach Pool' },
   ];
   try {
     const styles = getComputedStyle(container);
