@@ -186,3 +186,37 @@ if (form) form.addEventListener('submit', (e) => {
     btnLoading.hidden = true;
   }
 });
+
+// ---------- Full gallery lightbox ----------
+(() => {
+  const lb = document.getElementById('fgLightbox');
+  const lbImg = document.getElementById('fgLbImg');
+  const closeBtn = document.getElementById('fgClose');
+  if (!lb || !lbImg) return;
+
+  const open = (src, alt) => {
+    lbImg.src = src;
+    lbImg.alt = alt || '';
+    lb.classList.add('open');
+    lb.setAttribute('aria-hidden', 'false');
+    document.documentElement.style.overflow = 'hidden';
+  };
+  const close = () => {
+    lb.classList.remove('open');
+    lb.setAttribute('aria-hidden', 'true');
+    document.documentElement.style.overflow = '';
+    lbImg.src = '';
+  };
+
+  document.querySelectorAll('.fg-item').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const img = btn.querySelector('img');
+      open(btn.getAttribute('data-full') || (img && img.src), img && img.alt);
+    });
+  });
+  if (closeBtn) closeBtn.addEventListener('click', close);
+  lb.addEventListener('click', (e) => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && lb.classList.contains('open')) close();
+  });
+})();
