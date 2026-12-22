@@ -98,14 +98,27 @@ tabs.forEach((btn) => {
 (() => {
   const project = new URLSearchParams(location.search).get('project');
   if (!project) return;
-  const btn = document.querySelector(`.tab-btn[data-tab="${project}"]`);
-  const work = document.getElementById('work');
-  if (btn) btn.click();
-  if (!work) return;
-  const go = () => work.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  // run after the force-top handlers have settled
-  window.addEventListener('load', () => setTimeout(go, 180));
-  setTimeout(go, 240);
+  // Defer to the end of the current script so the Work and Gallery filter
+  // click handlers (defined further down this file) are already attached.
+  setTimeout(() => {
+    const workBtn = document.querySelector(`.tab-btn[data-tab="${project}"]`);
+    const work = document.getElementById('work');
+    let target = null;
+    if (workBtn && work) {
+      // Project is shown in the Work gallery — filter it there.
+      workBtn.click();
+      target = work;
+    } else {
+      // Otherwise open it in the full gallery filtered to that project.
+      const galBtn = document.querySelector(`.fg-tab[data-filter="${project}"]`);
+      const gallery = document.getElementById('gallery-full');
+      if (galBtn && gallery) { galBtn.click(); target = gallery; }
+    }
+    if (!target) return;
+    const go = () => target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    window.addEventListener('load', () => setTimeout(go, 180));
+    setTimeout(go, 200);
+  }, 0);
 })();
 
 // ---------- Linear project cards (projects.html) ----------
