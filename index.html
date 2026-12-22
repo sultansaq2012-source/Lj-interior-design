@@ -9,7 +9,7 @@
   <link rel="preload" href="fonts/CormorantGaramond-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/Cinzel-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts.css?v=6" />
-  <link rel="stylesheet" href="styles.css?v=12" />
+  <link rel="stylesheet" href="styles.css?v=13" />
 
   <!-- Entrance screen — critical styles inlined so it covers instantly (no flash) -->
   <style>
@@ -571,53 +571,60 @@
         <strong>more than 70 projects</strong> across the Kingdom; here is a gallery of the
         spaces behind them. Tap any image to enlarge.
       </p>
+      <div class="fg-tabs" role="tablist" aria-label="Filter gallery by project">
+        <button type="button" class="fg-tab" data-filter="all" data-active="true">All</button>
+        <button type="button" class="fg-tab" data-filter="villa1">Private Villa I</button>
+        <button type="button" class="fg-tab" data-filter="villa2">Private Villa II</button>
+        <button type="button" class="fg-tab" data-filter="villa3">Private Villa III</button>
+        <button type="button" class="fg-tab" data-filter="beach">Beachfront Villa</button>
+      </div>
       <div class="fg-grid">
-        <button type="button" class="fg-item" data-full="images/dressing-room.jpg"><img src="images/dressing-room.jpg" alt="Dressing room with oval backlit mirror and embroidered wardrobe panels" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/dressing-bloom.jpg"><img src="images/dressing-bloom.jpg" alt="Dressing room with blossom-embroidered cabinetry" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/dressing-view.jpg"><img src="images/dressing-view.jpg" alt="Dressing room with oak island and full-height wardrobes" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/vanity-mirror.jpg"><img src="images/vanity-mirror.jpg" alt="Backlit vanity with marble top" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/embroidery-detail.jpg"><img src="images/embroidery-detail.jpg" alt="Close-up of a hand-embroidered wardrobe panel" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/floating-stair.jpg"><img src="images/floating-stair.jpg" alt="Floating stone staircase with glass balustrade" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/gallery-walk.jpg"><img src="images/gallery-walk.jpg" alt="Warmly lit gallery corridor" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/majlis.jpg"><img src="images/majlis.jpg" alt="Grand majlis with brown velvet sofas and a glass chandelier" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/lamp-vignette.jpg"><img src="images/lamp-vignette.jpg" alt="Lamp and accessories styling vignette" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/lounge-chair.jpg"><img src="images/lounge-chair.jpg" alt="Accent lounge chair in a styled corner" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/velvet-detail.jpg"><img src="images/velvet-detail.jpg" alt="Velvet upholstery and cushion detail" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/stone-bath.jpg"><img src="images/stone-bath.jpg" alt="Silver travertine bathroom with a freestanding tub" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/travertine-shower.jpg"><img src="images/travertine-shower.jpg" alt="Travertine walk-in shower" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/lit-niche.jpg"><img src="images/lit-niche.jpg" alt="Backlit display niche" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/powder-room.jpg"><img src="images/powder-room.jpg" alt="Powder room with a sculptural basin" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-bar.jpg"><img src="images/villa2-bar.jpg" alt="Home bar with glass pendants, marble island and antique portraits" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-club.jpg"><img src="images/villa2-club.jpg" alt="Club-style lounge with panelled walls" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-lounge.jpg"><img src="images/villa2-lounge.jpg" alt="Dark lounge with Chesterfield leather seating" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-media.jpg"><img src="images/villa2-media.jpg" alt="Media room in deep, moody tones" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-pantry.jpg"><img src="images/villa2-pantry.jpg" alt="Pantry with brass and marble detailing" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-portrait-hall.jpg"><img src="images/villa2-portrait-hall.jpg" alt="Hallway hung with collected antique portraits" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-portrait-wall.jpg"><img src="images/villa2-portrait-wall.jpg" alt="Portrait wall against panelled joinery" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-powder.jpg"><img src="images/villa2-powder.jpg" alt="Powder room with textured walls" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa2-view.jpg"><img src="images/villa2-view.jpg" alt="View through the dark villa's reception" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-chandelier.jpg"><img src="images/villa3-chandelier.jpg" alt="Cascading crystal chandelier in a mirrored double-height dining room" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-living.jpg"><img src="images/villa3-living.jpg" alt="Cream boucle living salon" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-games.jpg"><img src="images/villa3-games.jpg" alt="Games room with bespoke joinery" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-salon.jpg"><img src="images/villa3-salon.jpg" alt="Formal salon with modern art" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-shelving.jpg"><img src="images/villa3-shelving.jpg" alt="Oak-and-onyx display shelving" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-art-detail.jpg"><img src="images/villa3-art-detail.jpg" alt="Curated art and object detail" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-shelf-detail.jpg"><img src="images/villa3-shelf-detail.jpg" alt="Display-shelf styling detail" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/villa3-lounge.jpg"><img src="images/villa3-lounge.jpg" alt="Lounge seating in the grand villa" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-exterior.jpg"><img src="images/beach-exterior.jpg" alt="Beachfront villa of stone and timber among palms" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-lobby.jpg"><img src="images/beach-lobby.jpg" alt="Open beach-villa lobby" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-courtyard.jpg"><img src="images/beach-courtyard.jpg" alt="Planted interior courtyard" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-pool-terrace.jpg"><img src="images/beach-pool-terrace.jpg" alt="Pool terrace with loungers" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-pool.jpg"><img src="images/beach-pool.jpg" alt="Sand-entry pool among palms" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-pool2.jpg"><img src="images/beach-pool2.jpg" alt="Pool and pavilion view" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-living.jpg"><img src="images/beach-living.jpg" alt="Open-plan beach living room" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-kitchen.jpg"><img src="images/beach-kitchen.jpg" alt="Beach-villa kitchen in timber and stone" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-dining.jpg"><img src="images/beach-dining.jpg" alt="Beach-villa dining area" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-sitting.jpg"><img src="images/beach-sitting.jpg" alt="Relaxed sitting area in sea tones" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-master.jpg"><img src="images/beach-master.jpg" alt="Master suite with sea views" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-closet.jpg"><img src="images/beach-closet.jpg" alt="Walk-in closet in the beach villa" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-bath.jpg"><img src="images/beach-bath.jpg" alt="Stone bathroom opening to greenery" loading="lazy" /></button>
-        <button type="button" class="fg-item" data-full="images/beach-bedroom.jpg"><img src="images/beach-bedroom.jpg" alt="Guest bedroom in a natural palette" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/dressing-room.jpg"><img src="images/dressing-room.jpg" alt="Dressing room with oval backlit mirror and embroidered wardrobe panels" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/dressing-bloom.jpg"><img src="images/dressing-bloom.jpg" alt="Dressing room with blossom-embroidered cabinetry" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/dressing-view.jpg"><img src="images/dressing-view.jpg" alt="Dressing room with oak island and full-height wardrobes" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/vanity-mirror.jpg"><img src="images/vanity-mirror.jpg" alt="Backlit vanity with marble top" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/embroidery-detail.jpg"><img src="images/embroidery-detail.jpg" alt="Close-up of a hand-embroidered wardrobe panel" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/floating-stair.jpg"><img src="images/floating-stair.jpg" alt="Floating stone staircase with glass balustrade" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/gallery-walk.jpg"><img src="images/gallery-walk.jpg" alt="Warmly lit gallery corridor" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/majlis.jpg"><img src="images/majlis.jpg" alt="Grand majlis with brown velvet sofas and a glass chandelier" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/lamp-vignette.jpg"><img src="images/lamp-vignette.jpg" alt="Lamp and accessories styling vignette" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/lounge-chair.jpg"><img src="images/lounge-chair.jpg" alt="Accent lounge chair in a styled corner" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/velvet-detail.jpg"><img src="images/velvet-detail.jpg" alt="Velvet upholstery and cushion detail" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/stone-bath.jpg"><img src="images/stone-bath.jpg" alt="Silver travertine bathroom with a freestanding tub" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/travertine-shower.jpg"><img src="images/travertine-shower.jpg" alt="Travertine walk-in shower" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/lit-niche.jpg"><img src="images/lit-niche.jpg" alt="Backlit display niche" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa1" data-full="images/powder-room.jpg"><img src="images/powder-room.jpg" alt="Powder room with a sculptural basin" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-bar.jpg"><img src="images/villa2-bar.jpg" alt="Home bar with glass pendants, marble island and antique portraits" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-club.jpg"><img src="images/villa2-club.jpg" alt="Club-style lounge with panelled walls" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-lounge.jpg"><img src="images/villa2-lounge.jpg" alt="Dark lounge with Chesterfield leather seating" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-media.jpg"><img src="images/villa2-media.jpg" alt="Media room in deep, moody tones" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-pantry.jpg"><img src="images/villa2-pantry.jpg" alt="Pantry with brass and marble detailing" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-portrait-hall.jpg"><img src="images/villa2-portrait-hall.jpg" alt="Hallway hung with collected antique portraits" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-portrait-wall.jpg"><img src="images/villa2-portrait-wall.jpg" alt="Portrait wall against panelled joinery" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-powder.jpg"><img src="images/villa2-powder.jpg" alt="Powder room with textured walls" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa2" data-full="images/villa2-view.jpg"><img src="images/villa2-view.jpg" alt="View through the dark villa's reception" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-chandelier.jpg"><img src="images/villa3-chandelier.jpg" alt="Cascading crystal chandelier in a mirrored double-height dining room" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-living.jpg"><img src="images/villa3-living.jpg" alt="Cream boucle living salon" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-games.jpg"><img src="images/villa3-games.jpg" alt="Games room with bespoke joinery" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-salon.jpg"><img src="images/villa3-salon.jpg" alt="Formal salon with modern art" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-shelving.jpg"><img src="images/villa3-shelving.jpg" alt="Oak-and-onyx display shelving" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-art-detail.jpg"><img src="images/villa3-art-detail.jpg" alt="Curated art and object detail" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-shelf-detail.jpg"><img src="images/villa3-shelf-detail.jpg" alt="Display-shelf styling detail" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="villa3" data-full="images/villa3-lounge.jpg"><img src="images/villa3-lounge.jpg" alt="Lounge seating in the grand villa" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-exterior.jpg"><img src="images/beach-exterior.jpg" alt="Beachfront villa of stone and timber among palms" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-lobby.jpg"><img src="images/beach-lobby.jpg" alt="Open beach-villa lobby" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-courtyard.jpg"><img src="images/beach-courtyard.jpg" alt="Planted interior courtyard" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-pool-terrace.jpg"><img src="images/beach-pool-terrace.jpg" alt="Pool terrace with loungers" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-pool.jpg"><img src="images/beach-pool.jpg" alt="Sand-entry pool among palms" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-pool2.jpg"><img src="images/beach-pool2.jpg" alt="Pool and pavilion view" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-living.jpg"><img src="images/beach-living.jpg" alt="Open-plan beach living room" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-kitchen.jpg"><img src="images/beach-kitchen.jpg" alt="Beach-villa kitchen in timber and stone" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-dining.jpg"><img src="images/beach-dining.jpg" alt="Beach-villa dining area" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-sitting.jpg"><img src="images/beach-sitting.jpg" alt="Relaxed sitting area in sea tones" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-master.jpg"><img src="images/beach-master.jpg" alt="Master suite with sea views" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-closet.jpg"><img src="images/beach-closet.jpg" alt="Walk-in closet in the beach villa" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-bath.jpg"><img src="images/beach-bath.jpg" alt="Stone bathroom opening to greenery" loading="lazy" /></button>
+        <button type="button" class="fg-item" data-project="beach" data-full="images/beach-bedroom.jpg"><img src="images/beach-bedroom.jpg" alt="Guest bedroom in a natural palette" loading="lazy" /></button>
       </div>
     </div>
   </section>
@@ -761,7 +768,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.45 3.62-8.07 8.07-8.07s8.07 3.62 8.07 8.07-3.62 8.12-7.98 8.12zm4.43-6.05c-.24-.12-1.43-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.01-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.72 2.62 4.16 3.68.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
   </a>
 
-  <script src="script.js?v=7"></script>
+  <script src="script.js?v=8"></script>
   <script type="module" src="gallery.js?v=4"></script>
 </body>
 </html>

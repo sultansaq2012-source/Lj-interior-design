@@ -187,6 +187,23 @@ if (form) form.addEventListener('submit', (e) => {
   }
 });
 
+// ---------- Full gallery project filter ----------
+(() => {
+  const tabs = document.querySelectorAll('.fg-tab');
+  const items = document.querySelectorAll('.fg-item');
+  if (!tabs.length || !items.length) return;
+  tabs.forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const filter = tab.getAttribute('data-filter');
+      tabs.forEach((t) => t.setAttribute('data-active', String(t === tab)));
+      items.forEach((it) => {
+        const show = filter === 'all' || it.getAttribute('data-project') === filter;
+        it.classList.toggle('fg-hidden', !show);
+      });
+    });
+  });
+})();
+
 // ---------- Full gallery lightbox ----------
 (() => {
   const lb = document.getElementById('fgLightbox');
