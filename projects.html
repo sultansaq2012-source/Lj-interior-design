@@ -3,6 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <!-- Always open the site on the home page: if this page is a fresh/direct
+       entry (the home page hasn't been seen this session), go there first.
+       In-site navigation from the home page sets the flag, so Projects then
+       opens normally. -->
+  <script>
+    try {
+      if (!sessionStorage.getItem('lj-home')) {
+        location.replace('index.html');
+      }
+    } catch (e) {}
+  </script>
   <title>Residential Projects — LJ Design</title>
   <meta name="description" content="Residential interior design projects by LJ Design — private villas and homes designed by Lubna Al Juaid, Saudi Arabia." />
   <link rel="icon" type="image/png" href="images/lj-logo.png" />
