@@ -85,6 +85,23 @@ tabs.forEach((btn) => {
   });
 });
 
+// ---------- Deep link from the Projects page: ?project=villaX ----------
+// Opens the Work gallery filtered to that project, then scrolls to it.
+// (A query string survives the "always open at the top" logic above, which
+//  only strips #hash anchors — so this intentional jump still works.)
+(() => {
+  const project = new URLSearchParams(location.search).get('project');
+  if (!project) return;
+  const btn = document.querySelector(`.tab-btn[data-tab="${project}"]`);
+  const work = document.getElementById('work');
+  if (btn) btn.click();
+  if (!work) return;
+  const go = () => work.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // run after the force-top handlers have settled
+  window.addEventListener('load', () => setTimeout(go, 180));
+  setTimeout(go, 240);
+})();
+
 // ---------- Linear project cards (projects.html) ----------
 document.querySelectorAll('.linear-card-toggle').forEach((btn) => {
   btn.addEventListener('click', () => {

@@ -9,9 +9,84 @@
   <link rel="preload" href="fonts/CormorantGaramond-300.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/Cinzel-400.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts.css?v=6" />
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
+
+  <!-- Entrance screen — critical styles inlined so it covers instantly (no flash) -->
+  <style>
+    html.entrance-active, body.entrance-active { overflow: hidden; }
+    .entrance { position: fixed; inset: 0; z-index: 10000; overflow: hidden; }
+    .entrance-panel { position: absolute; left: 0; right: 0; height: 50.4%;
+      background: linear-gradient(135deg, #26201a 0%, #171310 100%); }
+    .entrance-panel--top { top: 0; transition: transform 1.05s cubic-bezier(.76,0,.24,1); }
+    .entrance-panel--bottom { bottom: 0; transition: transform 1.05s cubic-bezier(.76,0,.24,1); }
+    .entrance-inner { position: absolute; inset: 0; z-index: 2; display: flex;
+      flex-direction: column; align-items: center; justify-content: center;
+      gap: 1.15rem; text-align: center; padding: 1.5rem;
+      transition: opacity .55s ease, transform .6s ease; }
+    .entrance-logo { width: 94px; height: 94px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: #FBF9F4; box-shadow: 0 14px 44px rgba(0,0,0,.45);
+      opacity: 0; transform: translateY(16px) scale(.9);
+      animation: ent-rise 1s cubic-bezier(.22,1,.36,1) .1s forwards; }
+    .entrance-logo img { width: 76%; height: 76%; object-fit: contain; }
+    .entrance-brand { font-family: 'Cinzel', serif; font-weight: 400;
+      font-size: clamp(1.7rem, 5.2vw, 2.5rem); letter-spacing: .2em; color: #F6F1E9;
+      opacity: 0; transform: translateY(16px);
+      animation: ent-rise 1s cubic-bezier(.22,1,.36,1) .3s forwards; }
+    .entrance-tagline { font-size: .62rem; letter-spacing: .44em; text-transform: uppercase;
+      color: rgba(246,241,233,.6); opacity: 0; transform: translateY(14px);
+      animation: ent-rise 1s cubic-bezier(.22,1,.36,1) .48s forwards; }
+    .entrance-bar { margin-top: .5rem; width: 180px; height: 1px;
+      background: rgba(246,241,233,.16); overflow: hidden; opacity: 0;
+      animation: ent-fade .6s ease .62s forwards; }
+    .entrance-bar span { display: block; height: 100%; width: 0;
+      background: linear-gradient(90deg, #DE6234, #EDA184);
+      animation: ent-fill 1.75s cubic-bezier(.65,0,.35,1) .64s forwards; }
+    .entrance.is-done .entrance-inner { opacity: 0; transform: translateY(-12px); }
+    .entrance.is-done .entrance-panel--top { transform: translateY(-100%); }
+    .entrance.is-done .entrance-panel--bottom { transform: translateY(100%); }
+    @keyframes ent-rise { to { opacity: 1; transform: none; } }
+    @keyframes ent-fade { to { opacity: 1; } }
+    @keyframes ent-fill { to { width: 100%; } }
+    @media (prefers-reduced-motion: reduce) {
+      .entrance-logo, .entrance-brand, .entrance-tagline, .entrance-bar { animation: none; opacity: 1; transform: none; }
+      .entrance-bar span { animation: none; width: 100%; }
+      .entrance-panel--top, .entrance-panel--bottom { transition: transform .45s ease; }
+    }
+  </style>
 </head>
 <body>
+
+  <!-- ===== ENTRANCE SCREEN ===== -->
+  <div class="entrance" id="entrance" role="presentation">
+    <div class="entrance-panel entrance-panel--top"></div>
+    <div class="entrance-panel entrance-panel--bottom"></div>
+    <div class="entrance-inner">
+      <span class="entrance-logo"><img src="images/lj-logo.png" alt="" /></span>
+      <span class="entrance-brand">LJ Design</span>
+      <span class="entrance-tagline">Interior Design · Lubna Al Juaid</span>
+      <span class="entrance-bar"><span></span></span>
+    </div>
+  </div>
+  <script>
+    (function () {
+      var el = document.getElementById('entrance');
+      if (!el) return;
+      var doc = document.documentElement, body = document.body;
+      try { if (sessionStorage.getItem('lj-entered')) { if (el.parentNode) el.parentNode.removeChild(el); return; } } catch (e) {}
+      doc.classList.add('entrance-active'); if (body) body.classList.add('entrance-active');
+      var reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+      var done = false;
+      function finish() {
+        if (done) return; done = true;
+        el.classList.add('is-done');
+        doc.classList.remove('entrance-active'); if (body) body.classList.remove('entrance-active');
+        try { sessionStorage.setItem('lj-entered', '1'); } catch (e) {}
+        setTimeout(function () { if (el.parentNode) el.parentNode.removeChild(el); }, 1150);
+      }
+      setTimeout(finish, reduce ? 450 : 2250);
+    })();
+  </script>
 
   <!-- ===== TOP BAR ===== -->
   <div class="topbar">
@@ -73,15 +148,15 @@
       <div class="hero-visual reveal" style="transition-delay:.15s">
         <div class="vol-stack">
           <figure class="hero-photo image-vignette">
-            <img src="images/project2.jpg" alt="Executive lounge with curved cream sofas and floor-to-ceiling glazing" />
+            <img src="images/majlis.jpg" alt="Grand majlis with brown velvet sofas, sheer drapery and a hand-blown glass chandelier" />
             <figcaption class="hero-photo-caption">
               <div>
                 <div class="caption-eyebrow">Featured project</div>
-                <div class="caption-title">Executive Lounge</div>
+                <div class="caption-title">The Majlis</div>
               </div>
               <div class="caption-meta">
-                <div>Saudi Arabia</div>
-                <div class="num">2025</div>
+                <div>Private Residence</div>
+                <div class="num">Riyadh</div>
               </div>
             </figcaption>
           </figure>
@@ -167,95 +242,181 @@
           <button class="tab-btn" role="tab" data-tab="all" data-active="true" aria-selected="true">
             <span>All</span><span class="tab-bar"></span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="residential" data-active="false" aria-selected="false">
-            <span>Residential</span><span class="tab-bar"></span>
+          <button class="tab-btn" role="tab" data-tab="villa1" data-active="false" aria-selected="false">
+            <span>Villa I</span><span class="tab-bar"></span>
           </button>
-          <button class="tab-btn" role="tab" data-tab="commercial" data-active="false" aria-selected="false">
-            <span>Commercial</span><span class="tab-bar"></span>
+          <button class="tab-btn" role="tab" data-tab="villa2" data-active="false" aria-selected="false">
+            <span>Villa II</span><span class="tab-bar"></span>
+          </button>
+          <button class="tab-btn" role="tab" data-tab="villa3" data-active="false" aria-selected="false">
+            <span>Villa III</span><span class="tab-bar"></span>
+          </button>
+          <button class="tab-btn" role="tab" data-tab="beach" data-active="false" aria-selected="false">
+            <span>Beach House</span><span class="tab-bar"></span>
           </button>
         </div>
       </div>
 
       <div class="work-grid" id="workGrid">
-        <article class="project-card project-card--lg reveal" data-category="commercial">
+        <article class="project-card project-card--lg reveal" data-category="villa1">
           <div class="project-img image-vignette">
-            <img src="images/project2.jpg" alt="Executive lounge with curved cream sofas" loading="lazy" />
+            <img src="images/dressing-room.jpg" alt="Dressing room with oval backlit mirror, oak island and embroidered wardrobe panels" loading="lazy" />
           </div>
           <div class="project-meta">
             <div>
-              <div class="project-eyebrow num">N° 01 — Commercial</div>
-              <h3 class="project-title">Executive Lounge</h3>
+              <div class="project-eyebrow num">N° 01 — Private Villa I</div>
+              <h3 class="project-title">The Dressing Room</h3>
             </div>
-            <div class="project-loc"><div>Saudi Arabia</div><div class="num">2025</div></div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
           </div>
         </article>
 
         <div class="work-stack">
-          <article class="project-card project-card--sm reveal" style="transition-delay:.08s" data-category="residential">
+          <article class="project-card project-card--sm reveal" style="transition-delay:.08s" data-category="villa2">
             <div class="project-img image-vignette">
-              <img src="images/project1.jpg" alt="Kitchen with wood cabinetry, stone worktop and herringbone floor" loading="lazy" />
+              <img src="images/villa2-bar.jpg" alt="Home bar with glass pendant lights, marble island and antique portraits" loading="lazy" />
             </div>
             <div class="project-meta">
               <div>
-                <div class="project-eyebrow num">N° 02 — Residential</div>
-                <h3 class="project-title">The Stone Kitchen</h3>
+                <div class="project-eyebrow num">N° 02 — Private Villa II</div>
+                <h3 class="project-title">The Bar</h3>
               </div>
-              <div class="project-loc"><div>Riyadh</div><div class="num">2025</div></div>
+              <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
             </div>
           </article>
 
-          <article class="project-card project-card--sm reveal" style="transition-delay:.16s" data-category="residential">
+          <article class="project-card project-card--sm reveal" style="transition-delay:.16s" data-category="villa3">
             <div class="project-img image-vignette">
-              <img src="images/project3.jpg" alt="Salon with antique mirror panels and leather Chesterfield sofa" loading="lazy" />
+              <img src="images/villa3-chandelier.jpg" alt="Cascading crystal chandelier in a mirrored double-height dining room" loading="lazy" />
             </div>
             <div class="project-meta">
               <div>
-                <div class="project-eyebrow num">N° 03 — Residential</div>
-                <h3 class="project-title">The Mirror Room</h3>
+                <div class="project-eyebrow num">N° 03 — Private Villa III</div>
+                <h3 class="project-title">The Grand Chandelier</h3>
               </div>
-              <div class="project-loc"><div>Riyadh</div><div class="num">2024</div></div>
+              <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
             </div>
           </article>
         </div>
 
-        <article class="project-card reveal" data-category="residential">
+        <article class="project-card reveal" data-category="villa1">
           <div class="project-img image-vignette">
-            <img src="images/project4.jpg" alt="Living salon with gallery wall and amber lamplight" loading="lazy" />
+            <img src="images/majlis.jpg" alt="Majlis with brown velvet sofas, sheer drapery and a hand-blown glass chandelier" loading="lazy" />
           </div>
           <div class="project-meta">
             <div>
-              <div class="project-eyebrow num">N° 04 — Residential</div>
-              <h3 class="project-title">Gallery Living</h3>
+              <div class="project-eyebrow num">N° 04 — Private Villa I</div>
+              <h3 class="project-title">The Majlis</h3>
             </div>
-            <div class="project-loc"><div>Jeddah</div><div class="num">2024</div></div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
           </div>
         </article>
 
-        <article class="project-card reveal" style="transition-delay:.08s" data-category="residential">
+        <article class="project-card reveal" style="transition-delay:.08s" data-category="villa2">
           <div class="project-img image-vignette">
-            <img src="images/project5.jpg" alt="Curated table composition with glass chandelier and bespoke vases" loading="lazy" />
+            <img src="images/villa2-lounge.jpg" alt="Brown Chesterfield sofa dressed with tiger-print cushions against sheer drapery" loading="lazy" />
           </div>
           <div class="project-meta">
             <div>
-              <div class="project-eyebrow num">N° 05 — Residential</div>
-              <h3 class="project-title">Artisan Vignette</h3>
+              <div class="project-eyebrow num">N° 05 — Private Villa II</div>
+              <h3 class="project-title">The Lounge</h3>
             </div>
-            <div class="project-loc"><div>Riyadh</div><div class="num">2024</div></div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
           </div>
         </article>
 
-        <article class="project-card reveal" style="transition-delay:.16s" data-category="residential">
+        <article class="project-card reveal" style="transition-delay:.16s" data-category="villa3">
           <div class="project-img image-vignette">
-            <img src="images/project6.jpg" alt="Lounge with deep teal walls and cognac leather sofa" loading="lazy" />
+            <img src="images/villa3-living.jpg" alt="Elegant living room with cream modular sofas, a red triptych and onyx floors" loading="lazy" />
           </div>
           <div class="project-meta">
             <div>
-              <div class="project-eyebrow num">N° 06 — Residential</div>
-              <h3 class="project-title">Moody Salon</h3>
+              <div class="project-eyebrow num">N° 06 — Private Villa III</div>
+              <h3 class="project-title">The Salon</h3>
             </div>
-            <div class="project-loc"><div>Jeddah</div><div class="num">2023</div></div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
           </div>
         </article>
+
+        <article class="project-card reveal" data-category="villa1">
+          <div class="project-img image-vignette">
+            <img src="images/floating-stair.jpg" alt="Floating stone staircase with frameless glass balustrade and oak panelling" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-eyebrow num">N° 07 — Private Villa I</div>
+              <h3 class="project-title">The Floating Stair</h3>
+            </div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" style="transition-delay:.08s" data-category="villa2">
+          <div class="project-img image-vignette">
+            <img src="images/villa2-club.jpg" alt="Brown leather club chairs beside a tall tribal-pattern artwork and warm lamplight" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-eyebrow num">N° 08 — Private Villa II</div>
+              <h3 class="project-title">The Club Room</h3>
+            </div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
+          </div>
+        </article>
+
+        <article class="project-card reveal" style="transition-delay:.16s" data-category="villa3">
+          <div class="project-img image-vignette">
+            <img src="images/villa3-games.jpg" alt="Games table beneath sculptural gold ceiling lights beside a tapestry-clad column" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-eyebrow num">N° 09 — Private Villa III</div>
+              <h3 class="project-title">The Games Room</h3>
+            </div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">Riyadh</div></div>
+          </div>
+        </article>
+
+        <article class="project-card project-card--lg reveal" data-category="beach">
+          <div class="project-img image-vignette">
+            <img src="images/beach-exterior.jpg" alt="Beachfront villa of stone and timber with a sand-entry pool among palms" loading="lazy" />
+          </div>
+          <div class="project-meta">
+            <div>
+              <div class="project-eyebrow num">N° 10 — Beachfront Villa · Concept</div>
+              <h3 class="project-title">The Beach House</h3>
+            </div>
+            <div class="project-loc"><div>Private Residence</div><div class="num">By the sea</div></div>
+          </div>
+        </article>
+
+        <div class="work-stack">
+          <article class="project-card project-card--sm reveal" style="transition-delay:.08s" data-category="beach">
+            <div class="project-img image-vignette">
+              <img src="images/beach-living.jpg" alt="Open living pavilion with cream sofas, timber ceiling and sea views" loading="lazy" />
+            </div>
+            <div class="project-meta">
+              <div>
+                <div class="project-eyebrow num">N° 11 — Beachfront Villa · Concept</div>
+                <h3 class="project-title">The Great Room</h3>
+              </div>
+              <div class="project-loc"><div>Private Residence</div><div class="num">By the sea</div></div>
+            </div>
+          </article>
+
+          <article class="project-card project-card--sm reveal" style="transition-delay:.16s" data-category="beach">
+            <div class="project-img image-vignette">
+              <img src="images/beach-master.jpg" alt="Master suite with a timber-rafter ceiling and natural stone detailing" loading="lazy" />
+            </div>
+            <div class="project-meta">
+              <div>
+                <div class="project-eyebrow num">N° 12 — Beachfront Villa · Concept</div>
+                <h3 class="project-title">The Master Suite</h3>
+              </div>
+              <div class="project-loc"><div>Private Residence</div><div class="num">By the sea</div></div>
+            </div>
+          </article>
+        </div>
       </div>
 
       <p class="work-empty" id="workEmpty" hidden>No projects in this category yet — new work is added every season.</p>
@@ -527,7 +688,7 @@
     <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.03a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.12.82.83-3.04-.2-.31a8.06 8.06 0 0 1-1.24-4.28c0-4.45 3.62-8.07 8.07-8.07s8.07 3.62 8.07 8.07-3.62 8.12-7.98 8.12zm4.43-6.05c-.24-.12-1.43-.71-1.66-.79-.22-.08-.38-.12-.55.12-.16.24-.63.79-.77.95-.14.16-.28.18-.53.06-.24-.12-1.02-.38-1.95-1.2-.72-.64-1.2-1.43-1.35-1.67-.14-.24-.01-.37.11-.5.11-.11.24-.28.36-.42.12-.14.16-.24.24-.4.08-.16.04-.3-.02-.42-.06-.12-.55-1.32-.75-1.81-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.42.06-.65.3-.22.24-.85.83-.85 2.03s.87 2.36 1 2.52c.12.16 1.72 2.62 4.16 3.68.58.25 1.03.4 1.39.51.58.19 1.11.16 1.53.1.47-.07 1.43-.59 1.63-1.15.2-.57.2-1.05.14-1.15-.06-.1-.22-.16-.46-.28z"/></svg>
   </a>
 
-  <script src="script.js?v=5"></script>
-  <script type="module" src="gallery.js?v=1"></script>
+  <script src="script.js?v=6"></script>
+  <script type="module" src="gallery.js?v=4"></script>
 </body>
 </html>
