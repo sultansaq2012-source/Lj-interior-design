@@ -19,10 +19,16 @@ window.addEventListener('pageshow', () => {
 document.addEventListener('click', (e) => {
   const link = e.target.closest('a[href^="#"]');
   if (!link) return;
-  const target = document.querySelector(link.getAttribute('href'));
+  const href = link.getAttribute('href');
+  const target = document.querySelector(href);
   if (!target) return;
   e.preventDefault();
-  target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  // Home (and the logo) go cleanly to the very top of the page.
+  if (href === '#home') {
+    window.scrollTo({ top: 0, left: 0, behavior: 'smooth' });
+  } else {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
 });
 
 // ---------- Reveal on scroll ----------
